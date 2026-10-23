@@ -19,6 +19,12 @@ class Produk
         $this->stok = $stok;
     }
 
+    public function __destruct()
+    {
+        echo PHP_EOL;
+        echo 'Objek produk ' . $this->nama . ' telah dihapus.' . PHP_EOL;
+    }
+
     public static function hitungPajak(int $harga): float
     {
         return $harga * self::PAJAK;
@@ -52,3 +58,6 @@ $produk = new Produk('P001', 'Laptop', 10000000, 5);
 
 // Memanggil method untuk menampilkan hasil
 $produk->tampilkanInformasi();
+
+// Menghapus objek dan memanggil destructor
+unset($produk);
